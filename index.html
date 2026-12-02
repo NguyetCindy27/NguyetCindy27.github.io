@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tran Anh Nguyet – Data, Business Analysis & Tech Investment Portfolio</title>
+<meta name="description" content="Projects by Tran Anh Nguyet, Computer Science student at CMC University: SQL analytics, business analysis, investment screening and deep learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B2A4A;
+    --text: #2B2F36;
+    --muted: #5C6573;
+    --line: #D6DCE6;
+    --wash: #F3F5F9;
+    --paper: #FFFFFF;
+    --accent: #2F5597;
+    --serif: "IBM Plex Serif", Cambria, Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  }
+  body[data-role="all"] { --accent: #1B2A4A; }
+  body[data-role="da"] { --accent: #2F5597; }
+  body[data-role="ba"] { --accent: #2E7050; }
+  body[data-role="investment"] { --accent: #A65A16; }
+  body[data-role="ds"] { --accent: #6A4C9C; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 400 17px/1.6 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  header.intro { padding-top: 72px; padding-bottom: 40px; }
+  .intro h1 { font: 600 clamp(40px, 6vw, 64px)/1.05 var(--serif); color: var(--ink); margin: 0 0 18px; letter-spacing: -0.01em; }
+  .intro .lede { font-size: 21px; line-height: 1.5; max-width: 34em; margin: 0 0 22px; color: var(--text); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+  .facts a { color: var(--ink); }
+
+  .switch { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .switch .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { font: 500 15px/1 var(--sans); color: var(--muted); background: none; border: 1px solid transparent; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+  .tabs button:hover { color: var(--ink); background: var(--wash); }
+  .tabs button[aria-selected="true"] { color: #fff; background: var(--accent); }
+  .cv { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--sans); color: #fff; background: var(--accent); border-radius: 999px; padding: 11px 18px; text-decoration: none; white-space: nowrap; }
+  .cv:hover { filter: brightness(1.1); }
+
+  main section { padding: 48px 0 8px; }
+  h2 { font: 600 28px/1.2 var(--serif); color: var(--ink); margin: 0 0 6px; }
+  .section-note { color: var(--muted); margin: 0 0 24px; font-size: 16px; }
+
+  .project { display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .project[hidden] { display: none; }
+  .project h3 { font: 600 21px/1.3 var(--serif); color: var(--ink); margin: 0 0 8px; }
+  .meta { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .meta dt { font-weight: 600; color: var(--text); margin-top: 8px; }
+  .meta dd { margin: 0; }
+  .results ul { margin: 0 0 14px; padding-left: 20px; }
+  .results li { margin-bottom: 8px; }
+  .results li::marker { color: var(--accent); }
+  .results strong { color: var(--ink); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; color: var(--muted); background: var(--wash); border-radius: 999px; padding: 3px 10px; }
+
+  .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-bottom: 24px; }
+  .creds ul { list-style: none; margin: 0; padding: 0; }
+  .creds li { padding: 12px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+  .creds li span:last-child { color: var(--muted); white-space: nowrap; }
+  .creds h3 { font: 600 19px/1.3 var(--serif); color: var(--ink); margin: 0 0 12px; }
+
+  footer { margin-top: 48px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    header.intro { padding-top: 48px; padding-bottom: 28px; }
+    .intro .lede { font-size: 19px; }
+    .project { grid-template-columns: 1fr; gap: 8px; }
+    .creds { grid-template-columns: 1fr; gap: 24px; }
+    .switch .wrap { padding-top: 10px; padding-bottom: 10px; }
+    .tabs { overflow-x: auto; flex-wrap: nowrap; width: 100%; }
+    .tabs button { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .project { transition: opacity .2s ease; }
+  }
+</style>
+</head>
+<body data-role="all">
+
+<header class="intro wrap">
+  <h1>Tran Anh Nguyet</h1>
+  <p class="lede">Computer Science student who turns data and system requirements into decisions a business can act on: SQL analysis, requirements and process models, and investment screening.</p>
+  <ul class="facts">
+    <li>CMC University, Bachelor of Computer Science (2024–2027, expected)</li>
+    <li>Hanoi, Vietnam</li>
+    <li><a href="https://github.com/TranAnhNguyet1208">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/nguy%E1%BB%87t-tr%E1%BA%A7n-a95426438">LinkedIn</a></li>
+    <li><a href="mailto:anhnguyettran123456@gmail.com">anhnguyettran123456@gmail.com</a></li>
+  </ul>
+</header>
+
+<nav class="switch" aria-label="Choose a role">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-role="all" aria-selected="true">All projects</button>
+      <button role="tab" data-role="da" aria-selected="false">Data Analytics</button>
+      <button role="tab" data-role="ba" aria-selected="false">Business Analysis</button>
+      <button role="tab" data-role="investment" aria-selected="false">Tech Investment</button>
+      <button role="tab" data-role="ds" aria-selected="false">AI / ML</button>
+    </div>
+    <a class="cv" id="cv-link" href="cv/CV_TranAnhNguyet_DataIntern.pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <p class="section-note" id="role-note">Seven projects from coursework and personal work. Choose a role above to see the ones that fit it.</p>
+
+    <article class="project" data-roles="investment da">
+      <div>
+        <h3>Tech Workforce &amp; EdTech Investment Screening</h3>
+        <dl class="meta">
+          <dt>Personal project, Dec 2026</dt>
+          <dd>Screened three IT-training business models for a hypothetical VND 5bn, 3-year investment.</dd>
+          <dt>Tools</dt><dd>SQL (DuckDB), Python, Excel, PowerPoint</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Cleaned <strong>48,092</strong> Vietnamese job postings, removing <strong>11,507</strong> reposts. Only <strong>29%</strong> of tech roles hire at entry level, while median pay doubles from <strong>12M to 24M VND</strong> with 2–4 years of experience.</li>
+          <li>Built a 3-year Excel model (revenue, margin, CAC, cash flow, payback, ROI) for B2B upskilling, B2C bootcamp and assessment SaaS under three scenarios, plus a weighted investment scorecard.</li>
+          <li>Recommended a staged <strong>VND 1.5bn</strong> pilot of the B2B model (base-case payback <strong>2.1 years</strong>) with go/no-go KPIs.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening/blob/main/deck/Tech_Investment_Screening_Deck.pdf">Investment deck (PDF)</a>
+          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening/raw/main/model/EdTech_Investment_Model.xlsx">Excel financial model</a>
+          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening">Code and data notes</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-roles="da ba investment">
+      <div>
+        <h3>LA 311 Sanitation Requests: Backlog Analysis</h3>
+        <dl class="meta">
+          <dt>Personal project, Nov 2026</dt>
+          <dd>Why waste-collection requests in Los Angeles stay unresolved, using the city's open 311 data.</dd>
+          <dt>Tools</dt><dd>SQL (DuckDB), Python, Matplotlib</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Analysed <strong>947K</strong> requests from 2024 with 8 SQL queries on weekly intake, closures, backlog and time to close, after checking data quality.</li>
+          <li>Illegal-dumping requests stayed unresolved <strong>3.2×</strong> as often as bulky-item pickups (<strong>5.5% vs 1.7%</strong>); their backlog grew from <strong>901 to 7,587</strong>.</li>
+          <li>Found the worst district (<strong>12.4%</strong> unresolved vs <strong>2.6%</strong>) and a Monday peak (<strong>19.9%</strong> of weekly volume); recommended a 14-day review of pending requests and more early-week crews.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/TranAnhNguyet1208/la311-sanitation-analysis">Code and findings</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-roles="da ba investment">
+      <div>
+        <h3>Class Attendance Management System</h3>
+        <dl class="meta">
+          <dt>Python Programming course, Oct–Dec 2025</dt>
+          <dd>Team lead of 5. Attendance tracking and reporting for admins, lecturers and students.</dd>
+          <dt>Tools</dt><dd>Azure SQL, T-SQL, Flask, openpyxl, Matplotlib</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Designed the Azure SQL database (12 tables, keys and constraints) with the business logic in stored procedures, and built a Flask REST API with <strong>40+</strong> endpoints for 3 user roles.</li>
+          <li>Delivered <strong>17</strong> attendance reports, including <strong>20%</strong> absence alerts and exam eligibility, with Excel import/export and Matplotlib charts.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/TranAnhNguyet1208/QLyDiemDanh">Source code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-roles="ds">
+      <div>
+        <h3>Speech Enhancement with Transformer Models</h3>
+        <dl class="meta">
+          <dt>Machine Learning &amp; Data Mining course, Jun–Aug 2026</dt>
+          <dd>Team of 5. Removing background noise from recorded speech.</dd>
+          <dt>Tools</dt><dd>PyTorch, Google Colab (T4 GPU)</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Built the end-to-end pipeline on VoiceBank-DEMAND (<strong>12,396</strong> utterances, <strong>9.97 h</strong>): EDA, data splits, loaders, training and evaluation on 6 metrics (PESQ, STOI, SI-SNR, CSIG, CBAK, COVL).</li>
+          <li>Trained 3 models with mixed precision and gradient checkpointing. The Dual-Phase Transformer led on SI-SNR (<strong>14.78 vs 13.30 dB</strong>); SE-Conformer led on PESQ (<strong>1.97</strong>).</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/Kuvox-stud-cmc/speech-enhancement">Source code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-roles="ds">
+      <div>
+        <h3>Masked Face Recognition: IR-50 with AdaFace and ArcFace</h3>
+        <dl class="meta">
+          <dt>Artificial Intelligence course, Feb–May 2026</dt>
+          <dd>Team of 4. Recognising people when the lower half of the face is covered.</dd>
+          <dt>Tools</dt><dd>PyTorch, scikit-learn</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Fine-tuned IR-50 with AdaFace and ArcFace losses on real and simulated masked faces, tested on <strong>81</strong> identities not seen in training.</li>
+          <li>Best setup (real masked data with AdaFace): AUC <strong>85.4%</strong>, EER <strong>22.0%</strong>. Real masked data beat simulated masks by <strong>7.5–18</strong> AUC points.</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/TranAnhNguyet1208/Masked-Face-Recognition-IR50">Notebook and results</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-roles="ba">
+      <div>
+        <h3>LinisHub: Housekeeping Dispatch System</h3>
+        <dl class="meta">
+          <dt>IT Project Management course, Oct–Nov 2026</dt>
+          <dd>Team of 4, simulated project. Simulated roles: project manager and business analyst.</dd>
+          <dt>Tools</dt><dd>Jira</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Wrote the scope statement, requirements register (business, stakeholder, non-functional), WBS and a traceability matrix linking each requirement to Jira work items and acceptance criteria.</li>
+          <li>Ran change control for <strong>3</strong> change requests (1 rejected, 2 approved as new baselines) across <strong>312</strong> Jira issues, and facilitated reviews with the sponsor role.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project" data-roles="ba">
+      <div>
+        <h3>Hotel Management System: Analysis and Design</h3>
+        <dl class="meta">
+          <dt>Systems Analysis &amp; Design course, Feb–May 2026</dt>
+          <dd>Team of 5. Modelling bookings and stays for customers, receptionists and managers.</dd>
+          <dt>Tools</dt><dd>UML, PlantUML</dd>
+        </dl>
+      </div>
+      <div class="results">
+        <ul>
+          <li>Produced the overall use case diagram, use case specifications for booking, check-in and check-out, and <strong>7</strong> activity diagrams covering online and walk-in booking, check-in, check-out, cancellation, extra services and room pricing.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="creds-title">
+    <h2 id="creds-title">Certificates and activities</h2>
+    <p class="section-note">Professional certificates completed on Coursera, and university involvement.</p>
+    <div class="creds">
+      <div>
+        <h3>Google certificates</h3>
+        <ul>
+          <li><span>Google Advanced Data Analytics</span><span>Nov 2026</span></li>
+          <li><span>Google Data Analytics</span><span>Oct 2026</span></li>
+          <li><span>Google Business Intelligence</span><span>Oct 2026</span></li>
+          <li><span>Data-Driven Decision Making</span><span>Oct 2026</span></li>
+          <li><span>Google IT Automation with Python</span><span>Oct 2026</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Activities</h3>
+        <ul>
+          <li><span>Member, CMC Debate Club (CDC), CMC University</span><span>Oct 2024 – now</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Looking for an internship in data analysis, business analysis or technology investment.</p>
+    <p><a href="mailto:anhnguyettran123456@gmail.com">anhnguyettran123456@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  const ROLES = {
+    all: { cv: "cv/CV_TranAnhNguyet_DataIntern.pdf", cvLabel: "Open CV (PDF)", note: "Seven projects from coursework and personal work. Choose a role above to see the ones that fit it." },
+    da: { cv: "cv/CV_TranAnhNguyet_DataAnalyst.pdf", cvLabel: "Open Data Analyst CV (PDF)", note: "Projects where I cleaned data, wrote SQL and turned the results into recommendations." },
+    ba: { cv: "cv/CV_TranAnhNguyet_BusinessAnalyst.pdf", cvLabel: "Open Business Analyst CV (PDF)", note: "Projects where I gathered requirements, modelled processes and defined what the system or report must do." },
+    investment: { cv: "cv/CV_TranAnhNguyet_TechnologyInvestmentIntern.pdf", cvLabel: "Open Tech Investment CV (PDF)", note: "Projects where I researched a market, sized demand with data and modelled whether an opportunity pays back." },
+    ds: { cv: "cv/CV_TranAnhNguyet_DataScientist.pdf", cvLabel: "Open Data Scientist CV (PDF)", note: "Deep learning projects I built, trained and evaluated end to end in PyTorch." },
+  };
+  const tabs = document.querySelectorAll(".tabs button");
+  const projects = document.querySelectorAll(".project");
+  const cv = document.getElementById("cv-link");
+  const note = document.getElementById("role-note");
+
+  function show(role, push) {
+    if (!ROLES[role]) role = "all";
+    document.body.dataset.role = role;
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.role === role)));
+    projects.forEach((p) => { p.hidden = role !== "all" && !p.dataset.roles.split(" ").includes(role); });
+    cv.href = ROLES[role].cv;
+    cv.textContent = ROLES[role].cvLabel;
+    note.textContent = ROLES[role].note;
+    const active = document.querySelector('.tabs button[aria-selected="true"]');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (push) {
+      const url = new URL(window.location);
+      if (role === "all") url.searchParams.delete("role"); else url.searchParams.set("role", role);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.role, true)));
+  show(new URLSearchParams(window.location.search).get("role") || "all", false);
+</script>
+</body>
+</html>
