@@ -124,24 +124,23 @@
 
     <article class="project" data-roles="investment da">
       <div>
-        <h3>Tech Workforce &amp; EdTech Investment Screening</h3>
+        <h3>Vietnam Tech Workforce Screening</h3>
         <dl class="meta">
           <dt>Personal project, Dec 2026</dt>
-          <dd>Screened three IT-training business models for a hypothetical VND 5bn, 3-year investment.</dd>
+          <dd>Which tech skills should a hypothetical tech group train for, and what must each hire be worth to justify the pilot?</dd>
           <dt>Tools</dt><dd>SQL (DuckDB), Python, Excel, PowerPoint</dd>
         </dl>
       </div>
       <div class="results">
         <ul>
-          <li>Cleaned <strong>48,092</strong> Vietnamese job postings, removing <strong>11,507</strong> reposts. Only <strong>29%</strong> of tech roles hire at entry level, while median pay doubles from <strong>12M to 24M VND</strong> with 2–4 years of experience.</li>
-          <li>Built a 3-year Excel model (revenue, margin, CAC, cash flow, payback, ROI) for B2B upskilling, B2C bootcamp and assessment SaaS under three scenarios, plus a weighted investment scorecard.</li>
-          <li>Recommended a staged <strong>VND 1.5bn</strong> pilot of the B2B model (base-case payback <strong>2.1 years</strong>) with go/no-go KPIs.</li>
+          <li>Cleaned <strong>606,878</strong> Vietnamese job postings from 5 job sites: removed <strong>87K</strong> duplicates and reposts, audited 100 postings by hand (<strong>96%</strong> precision) and caught a source-change artefact that made Helpdesk look like it fell from 22% to 1%.</li>
+          <li>Ranked 18 tech role families on 5 criteria; backend &amp; full-stack stayed in the top 3 in <strong>98%</strong> of company-level bootstrap resamples.</li>
+          <li>Built an Excel threshold model with live formulas: each hire must create <strong>33–43M VND</strong>, so the current pilot design reaches a benefit-cost ratio of only <strong>0.72–0.77</strong>. Recommended a measured validation cohort instead of a full-scale investment.</li>
         </ul>
         <div class="links">
-          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening/blob/main/deck/Tech_Investment_Screening_Deck_VI.pdf">Investment deck, Vietnamese (PDF)</a>
-          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening/blob/main/deck/Tech_Investment_Screening_Deck.pdf">Investment deck, English (PDF)</a>
-          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening/raw/main/model/EdTech_Investment_Model.xlsx">Excel financial model</a>
-          <a href="https://github.com/TranAnhNguyet1208/edtech-investment-screening">Code and data notes</a>
+          <a href="https://github.com/TranAnhNguyet1208/vn-tech-workforce-screening/blob/main/deck/VN_Tech_Workforce_Screening_Deck_VI.pdf">Deck, Vietnamese (PDF)</a>
+          <a href="https://github.com/TranAnhNguyet1208/vn-tech-workforce-screening/raw/main/model/VN_Tech_Workforce_Screening.xlsx">Excel model</a>
+          <a href="https://github.com/TranAnhNguyet1208/vn-tech-workforce-screening">Code, data notes and README</a>
         </div>
       </div>
     </article>
@@ -298,7 +297,7 @@
     all: { cv: "cv/CV_TranAnhNguyet_DataIntern.pdf", cvLabel: "Open CV (PDF)", note: "Seven projects from coursework and personal work. Choose a role above to see the ones that fit it." },
     da: { cv: "cv/CV_TranAnhNguyet_DataAnalyst.pdf", cvLabel: "Open Data Analyst CV (PDF)", note: "Projects where I cleaned data, wrote SQL and turned the results into recommendations." },
     ba: { cv: "cv/CV_TranAnhNguyet_BusinessAnalyst.pdf", cvLabel: "Open Business Analyst CV (PDF)", note: "Projects where I gathered requirements, modelled processes and defined what the system or report must do." },
-    investment: { cv: "cv/CV_TranAnhNguyet_TechnologyInvestmentIntern.pdf", cvLabel: "Open Tech Investment CV (PDF)", note: "Projects where I researched a market, sized demand with data and modelled whether an opportunity pays back." },
+    investment: { cv: "cv/CV_TranAnhNguyet_TechnologyInvestmentIntern.pdf", cvLabel: "Open Tech Investment CV (PDF)", note: "Projects where I researched a market, sized demand with data and modelled what an investment must achieve to pay back." },
     ds: { cv: "cv/CV_TranAnhNguyet_DataScientist.pdf", cvLabel: "Open Data Scientist CV (PDF)", note: "Deep learning projects I built, trained and evaluated end to end in PyTorch." },
   };
   const tabs = document.querySelectorAll(".tabs button");
