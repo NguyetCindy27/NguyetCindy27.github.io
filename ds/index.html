@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tran Anh Nguyet – Data Scientist Intern</title>
+<meta name="description" content="I build, train and evaluate deep learning models end to end, and say plainly where they work and where they do not.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var l=new URLSearchParams(location.search).get("lang");if(!l){try{l=localStorage.getItem("lang")}catch(e){}}if(l==="vi"){document.documentElement.setAttribute("data-lang","vi");document.documentElement.lang="vi";}})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body style="--accent:#6A4C9C" data-title-en="Tran Anh Nguyet – Data Scientist Intern" data-title-vi="Trần Ánh Nguyệt – Thực tập sinh Khoa học Dữ liệu">
+<a class="skip" href="#projects"><span lang="en">Skip to projects</span><span lang="vi">Đến phần dự án</span></a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <span class="who"><span lang="en">Tran Anh Nguyet</span><span lang="vi">Trần Ánh Nguyệt</span></span>
+    <div class="bar-actions">
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+      </div>
+      <a class="cv" href="../cv/CV_TranAnhNguyet_DataScientist.pdf" data-href-en="../cv/CV_TranAnhNguyet_DataScientist.pdf" data-href-vi="../cv/CV_TranAnhNguyet_DataScientist.pdf" target="_blank" rel="noopener"><span lang="en">Download CV (PDF)</span><span lang="vi">Tải CV (PDF, tiếng Anh)</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1><span lang="en">Tran Anh Nguyet</span><span lang="vi">Trần Ánh Nguyệt</span></h1>
+  <p class="role"><span lang="en">Data Scientist Intern</span><span lang="vi">Thực tập sinh Khoa học Dữ liệu</span></p>
+  <p class="intro"><span lang="en">Computer Science student at CMC University. </span><span lang="vi">Sinh viên Khoa học Máy tính, Trường Đại học CMC. </span><span lang="en">I build, train and evaluate deep learning models end to end, and say plainly where they work and where they do not.</span><span lang="vi">Xây dựng, huấn luyện và đánh giá mô hình học sâu từ đầu đến cuối, và nói rõ mô hình hiệu quả ở đâu, chưa hiệu quả ở đâu.</span></p>
+  <ul class="facts"><li><span lang="en">CMC University · Bachelor of Computer Science (Global Mode)</span><span lang="vi">Trường Đại học CMC · Ngành Khoa học Máy tính (Global Mode)</span></li><li><span lang="en">GPA 3.2 · expected 2027</span><span lang="vi">GPA 3,2 · dự kiến tốt nghiệp 2027</span></li><li><span lang="en">Hanoi, Vietnam</span><span lang="vi">Hà Nội</span></li></ul>
+  <ul class="contact"><li><a href="mailto:anhnguyettran123456@gmail.com">anhnguyettran123456@gmail.com</a></li><li><a href="tel:+84914497264">0914 497 264</a></li><li><a href="https://www.linkedin.com/in/nguy%E1%BB%87t-tr%E1%BA%A7n-a95426438">LinkedIn</a></li><li><a href="https://github.com/TranAnhNguyet1208">GitHub</a></li></ul>
+  <nav class="index" aria-label="Projects">
+    <p><span lang="en">Projects on this page</span><span lang="vi">Các dự án</span></p>
+    <ol><li><a href="#speech"><span lang="en">Speech Enhancement with Transformer Models</span><span lang="vi">Khử nhiễu tiếng nói với các mô hình Transformer</span></a></li><li><a href="#masked-face"><span lang="en">Masked Face Recognition: IR-50 with AdaFace and ArcFace</span><span lang="vi">Nhận diện khuôn mặt đeo khẩu trang: IR-50 với AdaFace và ArcFace</span></a></li><li><a href="#la311"><span lang="en">LA 311 Sanitation Requests: Backlog Analysis</span><span lang="vi">Phân tích tồn đọng yêu cầu xử lý rác thải – dữ liệu 311 Los Angeles</span></a></li><li><a href="#attendance"><span lang="en">Student Management &amp; Attendance System</span><span lang="vi">Hệ thống quản lý và điểm danh sinh viên</span></a></li></ol>
+  </nav>
+</section>
+
+<main id="projects" class="wrap">
+  <article class="project" id="speech">
+    <div class="project-text">
+      <p class="kind"><span lang="en">Machine Learning &amp; Data Mining course · Team of 5 · Jun–Aug 2026</span><span lang="vi">Môn Học máy và khai phá dữ liệu · Nhóm 5 người · 6–8/2026</span></p>
+      <h2><span lang="en">Speech Enhancement with Transformer Models</span><span lang="vi">Khử nhiễu tiếng nói với các mô hình Transformer</span></h2>
+      <p class="question"><span lang="en">Removing background noise from recorded speech, comparing three Transformer-based models.</span><span lang="vi">Loại bỏ tạp âm khỏi tiếng nói thu âm, so sánh ba mô hình dựa trên Transformer.</span></p>
+      <ul class="points"><li><span lang="en">Built the end-to-end pipeline on VoiceBank-DEMAND (<strong>12,396</strong> utterances, <strong>9.97 h</strong>): EDA, data splits, loaders, training and evaluation on 6 metrics (PESQ, STOI, SI-SNR, CSIG, CBAK, COVL).</span><span lang="vi">Xây dựng pipeline đầy đủ trên VoiceBank-DEMAND (<strong>12.396</strong> câu, <strong>9,97 giờ</strong>): EDA, chia dữ liệu, data loader, huấn luyện và đánh giá trên 6 chỉ số (PESQ, STOI, SI-SNR, CSIG, CBAK, COVL).</span></li><li><span lang="en">Trained 3 models with mixed precision and gradient checkpointing: the Dual-Phase Transformer led on SI-SNR (<strong>14.78 vs 13.30 dB</strong>), SE-Conformer on PESQ (<strong>1.97</strong>).</span><span lang="vi">Huấn luyện 3 mô hình với mixed precision và gradient checkpointing: Dual-Phase Transformer dẫn đầu SI-SNR (<strong>14,78 so với 13,30 dB</strong>), SE-Conformer dẫn đầu PESQ (<strong>1,97</strong>).</span></li></ul>
+      <p class="links"><a href="https://github.com/Kuvox-stud-cmc/speech-enhancement" target="_blank" rel="noopener"><span lang="en">Source code</span><span lang="vi">Mã nguồn</span></a></p>
+    </div>
+    <div class="figs"><figure class="wide"><a href="../assets/img/se_training.webp" target="_blank" rel="noopener"><img src="../assets/img/se_training.webp" alt="Training history of the Dual-Phase Transformer." loading="lazy"></a><figcaption><span lang="en">Training history of the Dual-Phase Transformer.</span><span lang="vi">Quá trình huấn luyện Dual-Phase Transformer.</span></figcaption></figure><figure class="wide"><a href="../assets/img/se_qualitative.webp" target="_blank" rel="noopener"><img src="../assets/img/se_qualitative.webp" alt="Noisy, enhanced and clean speech: waveforms and spectrograms." loading="lazy"></a><figcaption><span lang="en">Noisy, enhanced and clean speech: waveforms and spectrograms.</span><span lang="vi">Tiếng nói có nhiễu, đã khử nhiễu và gốc: dạng sóng và phổ.</span></figcaption></figure></div>
+    
+  </article>
+  <article class="project" id="masked-face">
+    <div class="project-text">
+      <p class="kind"><span lang="en">Artificial Intelligence course · Team of 4 · Feb–May 2026</span><span lang="vi">Môn Trí tuệ nhân tạo · Nhóm 4 người · 2–5/2026</span></p>
+      <h2><span lang="en">Masked Face Recognition: IR-50 with AdaFace and ArcFace</span><span lang="vi">Nhận diện khuôn mặt đeo khẩu trang: IR-50 với AdaFace và ArcFace</span></h2>
+      <p class="question"><span lang="en">Recognising people when the lower half of the face is covered, and whether real masked photos beat simulated masks.</span><span lang="vi">Nhận diện người khi nửa dưới khuôn mặt bị che, và ảnh đeo khẩu trang thật có tốt hơn khẩu trang giả lập không.</span></p>
+      <ul class="points"><li><span lang="en">Fine-tuned IR-50 with AdaFace and ArcFace losses on real and simulated masked faces, tested on <strong>81</strong> identities not seen in training.</span><span lang="vi">Tinh chỉnh IR-50 với hàm mất mát AdaFace và ArcFace trên ảnh khẩu trang thật và giả lập, kiểm tra trên <strong>81</strong> danh tính chưa xuất hiện khi huấn luyện.</span></li><li><span lang="en">Best setup (real masked data with AdaFace): AUC <strong>85.4%</strong>, EER <strong>22.0%</strong>; real masked data beat simulated masks by <strong>7.5–18</strong> AUC points.</span><span lang="vi">Cấu hình tốt nhất (dữ liệu thật + AdaFace): AUC <strong>85,4%</strong>, EER <strong>22,0%</strong>; dữ liệu khẩu trang thật hơn khẩu trang giả lập <strong>7,5–18</strong> điểm AUC.</span></li></ul>
+      <p class="links"><a href="https://github.com/TranAnhNguyet1208/Masked-Face-Recognition-IR50" target="_blank" rel="noopener"><span lang="en">Notebook and results</span><span lang="vi">Notebook và kết quả</span></a></p>
+    </div>
+    <div class="figs"><figure class=""><a href="../assets/img/mf_roc.webp" target="_blank" rel="noopener"><img src="../assets/img/mf_roc.webp" alt="ROC curves of the four setups." loading="lazy"></a><figcaption><span lang="en">ROC curves of the four setups.</span><span lang="vi">Đường ROC của bốn cấu hình.</span></figcaption></figure><figure class=""><a href="../assets/img/mf_metrics.webp" target="_blank" rel="noopener"><img src="../assets/img/mf_metrics.webp" alt="AUC and EER by setup." loading="lazy"></a><figcaption><span lang="en">AUC and EER by setup.</span><span lang="vi">AUC và EER theo cấu hình.</span></figcaption></figure></div>
+    
+  </article>
+  <article class="project" id="la311">
+    <div class="project-text">
+      <p class="kind"><span lang="en">Personal project · Nov 2026</span><span lang="vi">Dự án cá nhân · 11/2026</span></p>
+      <h2><span lang="en">LA 311 Sanitation Requests: Backlog Analysis</span><span lang="vi">Phân tích tồn đọng yêu cầu xử lý rác thải – dữ liệu 311 Los Angeles</span></h2>
+      <p class="question"><span lang="en">Why do waste-collection requests in Los Angeles stay unresolved, and where should the city act first?</span><span lang="vi">Vì sao yêu cầu thu gom rác ở Los Angeles bị tồn đọng, và thành phố nên ưu tiên xử lý ở đâu?</span></p>
+      <ul class="points"><li><span lang="en">Analysed <strong>947K</strong> Los Angeles 311 waste requests (2024) with 8 SQL queries: illegal-dumping requests stayed unresolved <strong>3.2×</strong> as often as bulky pickups (<strong>5.5% vs 1.7%</strong>); the backlog grew from <strong>901 to 7,587</strong>.</span><span lang="vi">Phân tích <strong>947 nghìn</strong> yêu cầu thu gom rác năm 2024 bằng 8 truy vấn SQL: yêu cầu xả rác trái phép tồn đọng gấp <strong>3,2 lần</strong> đồ cồng kềnh (<strong>5,5% so với 1,7%</strong>); tồn đọng tăng từ <strong>901 lên 7.587</strong>.</span></li><li><span lang="en">Recommended a 14-day review of <em>Pending</em> requests (<strong>83.9%</strong> of the backlog) and more Monday crews, backed by a 3-page Power BI dashboard.</span><span lang="vi">Đề xuất rà soát yêu cầu chờ quá 14 ngày (<strong>83,9%</strong> lượng tồn đọng) và tăng nhân lực thứ Hai, kèm dashboard Power BI 3 trang.</span></li></ul>
+      <p class="links"><a href="https://github.com/TranAnhNguyet1208/la311-sanitation-analysis/blob/main/powerbi/la311-sanitation.pdf" target="_blank" rel="noopener"><span lang="en">Power BI dashboard (PDF)</span><span lang="vi">Dashboard Power BI (PDF)</span></a><a href="https://github.com/TranAnhNguyet1208/la311-sanitation-analysis" target="_blank" rel="noopener"><span lang="en">SQL, Python and findings</span><span lang="vi">SQL, Python và kết quả</span></a></p>
+    </div>
+    <div class="figs"><figure class="wide"><a href="../assets/img/la_dash_overview.webp" target="_blank" rel="noopener"><img src="../assets/img/la_dash_overview.webp" alt="Power BI dashboard: weekly intake, closures and backlog." loading="lazy"></a><figcaption><span lang="en">Power BI dashboard: weekly intake, closures and backlog.</span><span lang="vi">Dashboard Power BI: tiếp nhận, xử lý và tồn đọng theo tuần.</span></figcaption></figure></div>
+    
+  </article>
+  <article class="project no-figs" id="attendance">
+    <div class="project-text">
+      <p class="kind"><span lang="en">Python Programming course · Team lead of 5 · Oct–Dec 2025</span><span lang="vi">Đồ án môn Lập trình Python · Trưởng nhóm 5 người · 10–12/2025</span></p>
+      <h2><span lang="en">Student Management &amp; Attendance System</span><span lang="vi">Hệ thống quản lý và điểm danh sinh viên</span></h2>
+      <p class="question"><span lang="en">A web system that lets admins, lecturers and students track attendance and see the reports each of them needs.</span><span lang="vi">Hệ thống web giúp quản trị viên, giảng viên và sinh viên theo dõi điểm danh và xem báo cáo phù hợp với từng vai trò.</span></p>
+      <ul class="points"><li><span lang="en">Designed the Azure SQL database (12 tables, keys and constraints) with all business logic in stored procedures, and built the Flask REST API (<strong>40+</strong> endpoints) serving 3 user roles.</span><span lang="vi">Thiết kế CSDL trên Azure SQL (12 bảng, khóa và ràng buộc), đóng gói toàn bộ nghiệp vụ trong stored procedure; xây dựng Flask REST API (<strong>40+</strong> endpoint) phục vụ 3 vai trò người dùng.</span></li><li><span lang="en">Delivered <strong>17</strong> attendance reports (<strong>20%</strong> absence alerts, exam eligibility, trends) with Excel import/export and Matplotlib charts.</span><span lang="vi">Xây dựng <strong>17</strong> báo cáo chuyên cần (cảnh báo vắng quá <strong>20%</strong>, điều kiện dự thi, xu hướng), nhập/xuất Excel và biểu đồ Matplotlib.</span></li></ul>
+      <p class="links"><a href="https://github.com/TranAnhNguyet1208/QLyDiemDanh" target="_blank" rel="noopener"><span lang="en">Source code</span><span lang="vi">Mã nguồn</span></a></p>
+    </div>
+    
+    
+  </article>
+</main>
+
+<footer class="wrap foot">
+  <p><span lang="en">Open to an internship from 2026–2027. The fastest way to reach me is email.</span><span lang="vi">Sẵn sàng thực tập từ 2026–2027. Cách liên hệ nhanh nhất là email.</span></p>
+  <ul class="contact"><li><a href="mailto:anhnguyettran123456@gmail.com">anhnguyettran123456@gmail.com</a></li><li><a href="tel:+84914497264">0914 497 264</a></li><li><a href="https://www.linkedin.com/in/nguy%E1%BB%87t-tr%E1%BA%A7n-a95426438">LinkedIn</a></li><li><a href="https://github.com/TranAnhNguyet1208">GitHub</a></li></ul>
+</footer>
+</body>
+</html>
