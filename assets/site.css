@@ -69,6 +69,7 @@ main { padding-bottom: 24px; }
 .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; margin-top: 36px; }
 .figs figure { margin: 0; }
 .figs figure.wide { grid-column: 1 / -1; }
+.figs figure.solo { grid-column: 1 / -1; max-width: 640px; }
 .figs figure a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
 .figs figure a:hover { border-color: var(--accent); }
 .figs figure.wide a img { width: 100%; }
@@ -77,10 +78,21 @@ figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; line-heigh
 
 .gallery { margin-top: 32px; }
 .gallery-note { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
-.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
 .strip a { display: block; text-decoration: none; color: var(--muted); font-size: 13.5px; }
 .strip img { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; }
 .strip a:hover img { border-color: var(--accent); }
+
+/* change-request table (LinisHub) */
+.cr { margin: 6px 0 20px; overflow-x: auto; }
+.cr table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+.cr caption { text-align: left; font-weight: 600; color: var(--ink); padding-bottom: 6px; }
+.cr th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--line); padding: 6px 12px 6px 0; vertical-align: bottom; }
+.cr td { border-bottom: 1px solid var(--line); padding: 9px 12px 9px 0; vertical-align: top; }
+.cr td b { color: var(--ink); font-weight: 600; }
+.cr td:nth-child(1) { width: 31%; }
+.cr td:nth-child(2) { width: 14%; font-weight: 600; color: var(--ink); }
+.cr-note { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
 
 .foot { border-top: 1px solid var(--line); padding-top: 32px; padding-bottom: 56px; color: var(--muted); font-size: 15px; }
 .foot p { margin: 0 0 10px; }
@@ -97,6 +109,7 @@ figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; line-heigh
   .question { font-size: 17px; }
   .figs { grid-template-columns: 1fr; }
   .strip { grid-template-columns: repeat(2, 1fr); }
+  .cr table { min-width: 640px; }
 }
 @media print {
   .bar, .skip { display: none; }
